@@ -98,6 +98,9 @@ barplot(table(cc_panel$bills_noduplicates),
 print(table(cc_panel$bills_noduplicates))
 print(sum(cc_panel$bills_noduplicates))
 
+# Centre party competition on its mean, so beta 2 is the effect of Republican control at average competition:
+cc_panel$competition_4yr_lag1 <- cc_panel$competition_4yr_lag1 - mean(cc_panel$competition_4yr_lag1)
+
 # Model 1 (for H1): party competition and curbing bills:
 model1 <- lm(bills ~ competition_4yr_lag1 + sdi_democracy + fed_lag + unemp +
                as.factor(state) + as.factor(year),
@@ -138,7 +141,7 @@ screenreg(list(model1, model2),
                                  "fed_lag" = "Federal index (t-1)",
                                  "unemp" = "Unemployment rate"),
           digits = 3,
-          custom.note = "Standard errors clustered by state in parentheses. * p < 0.05, ** p < 0.01, *** p < 0.001. State and year fixed effects included but not shown.")
+          custom.note = "Standard errors clustered by state in parentheses. * p < 0.05, ** p < 0.01, *** p < 0.001. State and year fixed effects included but not shown. Party competition is mean-centred.")
 
 # Saving Table 2 as a file:
 htmlreg(list(model1, model2),
@@ -151,7 +154,7 @@ htmlreg(list(model1, model2),
                                "fed_lag" = "Federal index (t-1)",
                                "unemp" = "Unemployment rate"),
         digits = 3,
-        custom.note = "Standard errors clustered by state in parentheses. * p < 0.05, ** p < 0.01, *** p < 0.001. State and year fixed effects included but not shown.",
+        custom.note = "Standard errors clustered by state in parentheses. * p < 0.05, ** p < 0.01, *** p < 0.001. State and year fixed effects included but not shown. Party competition is mean-centred.",
         file = "results for judicial politics/table2_main_results.html")
 
 # 95% confidence intervals for the two coefficients that will test H1 and H2 (clustered standard errors):
